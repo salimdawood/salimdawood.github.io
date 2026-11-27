@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salim Dawood · Portfolio</title>
+<meta name="description" content="Salim Dawood, Full Stack Developer & Team Lead in Beirut. React, Node.js, Express, AWS, multi-tenant platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="#home">Salim Dawood</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="links" id="navLinks" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#cv">CV</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero band" id="home">
+    <div class="hero-in">
+      <div class="hero-text">
+        <p class="kicker">Full Stack Developer &amp; Team Lead · Beirut, Lebanon</p>
+        <h1>I build multi-tenant web platforms and lead the teams that ship them.</h1>
+        <p class="lead">3+ years delivering React and Node.js products with daily active users, from first MVP to production on AWS. Today I orchestrate AI coding agents with the judgment of a developer and a lead.</p>
+        <div class="actions">
+          <a class="btn primary" href="assets/Salim_Dawood_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+        <dl class="facts">
+          <div><dt>3+ yrs</dt><dd>full stack experience</dd></div>
+          <div><dt>3</dt><dd>production platforms</dd></div>
+          <div><dt>4 roles</dt><dd>dev, team lead, delivery lead, mentor</dd></div>
+        </dl>
+      </div>
+      <figure class="portrait">
+        <div class="slab" aria-hidden="true"></div>
+        <img src="assets/salim.jpg" alt="Portrait of Salim Dawood" width="720" height="960">
+        <figcaption><span class="dot" aria-hidden="true"></span> Open to new opportunities</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="wrap two">
+      <h2>About</h2>
+      <div>
+        <p>I'm a full stack developer at Coderaas, a small startup where I grew from junior to mid-level while also acting as team lead and delivery lead. A small team meant wearing every hat: building features end to end, working directly with clients and decision makers, and owning delivery.</p>
+        <p>I care about growing people as much as products. I've onboarded and trained new team members, mentored interns throughout my years there, and led the company's summer internship program.</p>
+        <p>My work now is fully AI-assisted. I use agents like Claude and Codex to build, and my experience as a developer and lead to direct, review and ship what they produce.</p>
+        <dl class="meta">
+          <div><dt>Based in</dt><dd>Beirut, Lebanon</dd></div>
+          <div><dt>Education</dt><dd>BS Computer Science, Lebanese University, 2023</dd></div>
+          <div><dt>Languages</dt><dd>Arabic, English (fluent)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="experience">
+    <div class="wrap two">
+      <h2>Experience</h2>
+      <article class="job">
+        <header class="job-head">
+          <div>
+            <h3>Coderaas SARL</h3>
+            <p class="roles">Full Stack Developer · Team Lead · Delivery Lead</p>
+          </div>
+          <p class="when">Apr 2023 – Present<br><span>Beirut, Lebanon</span></p>
+        </header>
+        <ul class="ticks">
+          <li>Lead the move of Bimpos's hospitality management desktop product to a multi-tenant cloud web app; MVP, P1 and P2 delivered.</li>
+          <li>Migrated Bimpos's internal desktop task management app to the web as tasklogger.io.</li>
+          <li>Own support, maintenance, optimization and new features for IFPC's audit platform, ifpc360.com.</li>
+          <li>Built secure multi-tenant backends: JWT auth, RBAC, middlewares, cron jobs, Redis caching, Socket.io, MySQL/PostgreSQL with Prisma and TypeORM.</li>
+          <li>Deployed and ran products on AWS (EC2, RDS, S3, CloudFront, security groups) with PM2; added GitHub Actions workflows for repository quality.</li>
+          <li>Maintained a client WordPress site and built a Node.js cron job syncing its database with the client's POS.</li>
+          <li>Worked with clients, managers and decision makers to scope features and plan delivery in Agile/Scrum.</li>
+          <li>Onboarded and trained team members, mentored interns, and led the summer internship program.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" id="projects">
+    <div class="wrap">
+      <h2>Selected projects</h2>
+      <p class="sub">Multi-tenant products with daily active users, built and run end to end.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="skills">
+    <div class="wrap two">
+      <h2>Skills</h2>
+      <table class="skills">
+        <tbody id="skillRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" id="cv">
+    <div class="wrap cv">
+      <div>
+        <h2>Curriculum vitae</h2>
+        <p>Everything on one page: experience, projects, skills and education.</p>
+        <div class="actions">
+          <a class="btn primary" href="assets/Salim_Dawood_CV.pdf" target="_blank" rel="noopener">Open CV (PDF)</a>
+        </div>
+      </div>
+      <a class="cv-sheet" href="assets/Salim_Dawood_CV.pdf" target="_blank" rel="noopener" aria-label="Open Salim Dawood's CV as PDF">
+        <img src="assets/cv-preview.jpg" alt="Preview of Salim Dawood's one-page CV" width="909" height="1287" loading="lazy">
+      </a>
+    </div>
+  </section>
+
+  <section class="band dark" id="contact">
+    <div class="wrap">
+      <h2>Let's work together</h2>
+      <p class="sub">Hiring for a full stack or lead role, or need a product shipped? Reach me directly.</p>
+      <ul class="contact">
+        <li>
+          <span class="label">Email</span>
+          <a href="mailto:salimdawoodcareer@gmail.com">salimdawoodcareer@gmail.com</a>
+          <button class="copy" data-copy="salimdawoodcareer@gmail.com">Copy</button>
+        </li>
+        <li>
+          <span class="label">Phone</span>
+          <a href="tel:+96176340160">+961 76 340 160</a>
+          <button class="copy" data-copy="+961 76 340 160">Copy</button>
+        </li>
+        <li>
+          <span class="label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/salimdawood" target="_blank" rel="noopener">linkedin.com/in/salimdawood</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>© <span id="year">2026</span> Salim Dawood</span>
+    <a href="#home">Back to top</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
