@@ -13,10 +13,10 @@
     {
       name: 'tasklogger.io',
       url: 'https://tasklogger.io',
-      client: 'Bimpos · internal task management',
+      client: 'Bimpos · internal software operations platform',
       status: ['live', 'Live'],
-      text: 'Migrated a desktop task management app to the web: tasks, logs, clients, scenarios, workflows, transfers, and branch-to-branch and user-to-branch access.',
-      tags: ['React', 'Node.js', 'Express', 'Workflows', 'Multi-tenant']
+      text: 'The platform Bimpos runs its software operations on, rebuilt from a desktop app into a multi-tenant web app. Teams track tasks and activity logs, manage clients and scenarios, run workflows and transfer work, with branch-to-branch and user-to-branch access control deciding who sees what.',
+      tags: ['React', 'Node.js', 'Express', 'Workflows', 'Logs', 'Access control', 'Multi-tenant']
     },
     {
       name: 'ifpc360.com',
