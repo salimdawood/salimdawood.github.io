@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}})();</script>
+<title>tasklogger.io · Case study · Salim Dawood</title>
+<meta name="description" content="How I rebuilt a company's internal desktop operations system as a multi-tenant web platform for tasks, workflows, releases and access control.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html#home" aria-label="Salim Dawood, home"><span class="code" aria-hidden="true"><span class="type"><b class="k">salim</b><i class="d">.</i><b class="v">dawood</b><i class="p">()</i></span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="links" id="navLinks" aria-label="Main">
+      <a href="index.html#work" class="active">Work</a>
+      <a href="index.html#roles">Roles</a>
+      <a href="index.html#how">How I work</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#cv">CV</a>
+      <a href="index.html#contact" class="nav-cta">Contact</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" title="Switch theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="band cs-hero">
+    <div class="wrap">
+      <a class="back" href="index.html#work">← All production work</a>
+      <p class="eyebrow">Case study 02 · Live</p>
+      <h1>tasklogger.io: the platform a software company runs its operations on</h1>
+      <p class="lead">Bimpos's internal desktop system, rebuilt as a multi-tenant web platform. Tasks, activity logs, clients, scenarios, workflows, releases and task transfers, with access control that decides who sees what across branches.</p>
+      <dl class="cs-meta">
+        <div><dt>My role</dt><dd>Lead Developer<br>Architecture</dd></div>
+        <div><dt>Status</dt><dd>Live<br>Used for daily software operations</dd></div>
+        <div class="wide"><dt>Stack</dt><dd>React 18 · Vite · MUI · Zustand · React Flow · Node.js · Express · MySQL · TypeORM · Redis · Socket.IO · AWS S3 · Docker · PM2 · GitHub Actions</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn primary" href="https://tasklogger.io" target="_blank" rel="noopener">Visit tasklogger.io ↗</a>
+        <a class="btn" href="index.html#contact">Talk about a platform like this</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap cs-two">
+      <div>
+        <p class="eyebrow">The problem</p>
+        <h2>An operations system that outgrew the desktop</h2>
+      </div>
+      <div class="prose">
+        <p>A software company's day is a stream of tasks, bug logs, client requests, releases and hand-offs between branches and departments. Bimpos ran that on an internal desktop system. Moving it to the web meant answering the question every multi-branch team asks: <strong>who is allowed to see and change this?</strong></p>
+        <p>The rebuild had to keep the business moving and get the access model right, because in a platform like this a leak between branches is worse than a bug.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">What it does</p>
+      <h2>One platform, six working areas</h2>
+      <p class="sub">Each area is a full module on both sides: routes, services and repositories on the backend, views and services on the frontend.</p>
+      <div class="grid3 steps">
+        <article class="tile">
+          <span class="num">01</span>
+          <h3>Logs and tasks</h3>
+          <p>Logs and tasks share one engine, with types, steps, assignees and followers. Work can be transferred to another branch, and every transfer is recorded in an access history.</p>
+        </article>
+        <article class="tile">
+          <span class="num">02</span>
+          <h3>Scenarios and workflows</h3>
+          <p>Scenarios define the steps work moves through, drawn as diagrams. Workflows run them, with supervisors, default assignees and follow-ups.</p>
+        </article>
+        <article class="tile">
+          <span class="num">03</span>
+          <h3>Branches, users and roles</h3>
+          <p>Branches form hierarchies and groups. Users have a home branch, optional access to others, and role-based permissions on every route.</p>
+        </article>
+        <article class="tile">
+          <span class="num">04</span>
+          <h3>Releases and build history</h3>
+          <p>Releases, packages, build history and a changelog, so the team can see what shipped, when, and what changed.</p>
+        </article>
+        <article class="tile">
+          <span class="num">05</span>
+          <h3>Notifications, live</h3>
+          <p>In-app notifications, email through a background job, and real-time updates over Socket.IO, authenticated at the handshake and authorized per room.</p>
+        </article>
+        <article class="tile">
+          <span class="num">06</span>
+          <h3>Reports and planning</h3>
+          <p>Downloadable reports built from a registry of strategies and pipelines, plus per-branch sprints that highlight what is due in the current range.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <p class="eyebrow">The hard part</p>
+      <h2>Who sees what</h2>
+      <p class="sub">Access control is the core of the product, so it is written down as rules and enforced on the server. The frontend hides things; the backend decides.</p>
+      <dl class="defs rules">
+        <div><dt>Two visibility models</dt><dd>Reference data is shared through a shared flag plus branch group. Transactional data (logs, tasks, workflows, follow-ups, releases, companies) is visible through access policies.</dd></div>
+        <div><dt>Branch hierarchy</dt><dd>Root branches start a new branch group, child branches inherit their parent's. A branch with sub-branches cannot be deleted, administrator branches cannot be deleted, and deletion is always soft.</dd></div>
+        <div><dt>Branch access and switching</dt><dd>Every user has a current branch, plus extra branches through explicit access rows. Switching is allowed only to branches in that set, and the home branch is always included.</dd></div>
+        <div><dt>Policy management</dt><dd>Creating policies needs an administrator branch, updating them needs a root branch, and policy branches must stay inside the user's own group.</dd></div>
+        <div><dt>Transfers leave a trail</dt><dd>Moving a log or task to another branch uses the target's defaults for assignee and followers, and writes both an access-history row and an activity record.</dd></div>
+        <div><dt>Deleted users stay readable</dt><dd>History keeps showing who did what, but a deleted user cannot log in, be assigned, or be added as a follower.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Engineering foundations</p>
+      <h2>Built to be changed safely</h2>
+      <dl class="stats light">
+        <div><dt>97</dt><dd>database entities, evolved through 33 migrations with schema sync switched off</dd></div>
+        <div><dt>280+</dt><dd>API endpoints across 60+ route modules and 100+ services</dd></div>
+        <div><dt>870+</dt><dd>backend test cases across repositories, services and middleware</dd></div>
+        <div><dt>210+</dt><dd>frontend tests: unit tests plus Playwright browser flows</dd></div>
+      </dl>
+      <div class="grid3 steps">
+        <article class="tile">
+          <h3>Security by default</h3>
+          <p>JWT access and refresh tokens in secure httpOnly cookies, schema validation on routes, per-user rate limiting with a stricter limiter on login, and permission keys checked on every backend route.</p>
+        </article>
+        <article class="tile">
+          <h3>Quality gates on every change</h3>
+          <p>GitHub Actions run lint, tests and a dependency audit, with CodeQL, dependency review, secret scanning and semantic pull request titles on both repositories.</p>
+        </article>
+        <article class="tile">
+          <h3>Documented for humans and agents</h3>
+          <p>Architecture, API contracts, business rules and database notes live in a docs folder with an index, so new developers and AI agents start from the same map. I also keep a written list of known performance risks instead of hiding them.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap cs-two">
+      <div>
+        <p class="eyebrow">My part</p>
+        <h2>Lead developer on both sides of the stack</h2>
+      </div>
+      <div class="prose">
+        <p>I am the largest contributor to both the frontend and the backend, and I own the architecture, the access model and how the two sides stay in sync.</p>
+        <p>The outcome is a live platform that Bimpos runs its software operations on, with the access model documented and tested rather than held in one person's head.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://tasklogger.io" target="_blank" rel="noopener">Visit tasklogger.io ↗</a>
+          <a class="btn" href="bimpos-cloud.html">← Previous</a>
+          <a class="btn" href="ifpc360.html">Next: ifpc360.com →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© <span id="year">2026</span> Salim Dawood</span>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</footer>
+
+<script src="theme.js"></script>
+<script src="case.js"></script>
+</body>
+</html>

@@ -5,26 +5,47 @@
     {
       name: 'cloud.bimpos.com',
       url: 'https://cloud.bimpos.com',
-      client: 'Bimpos · hospitality business management',
+      page: 'bimpos-cloud.html',
+      client: 'Bimpos · point of sale and back office for restaurants and retail',
       status: ['dev', 'In development'],
-      text: 'Leading the move of a hospitality management desktop product to a multi-tenant cloud web app. MVP, P1 and P2 delivered; P3 to P5 in progress.',
-      tags: ['React', 'Node.js', 'Express', 'Multi-tenant', 'RBAC', 'AWS']
+      roles: ['Technical Lead', 'Delivery Lead', 'Client Partner'],
+      text: 'A Visual Basic 6 desktop back office moving to a multi-tenant cloud platform while customers keep trading. Branches keep working offline; a sync layer keeps them consistent with the cloud. The hard part is reproducing years of business rules exactly.',
+      did: [
+        "Lead the migration in phases scoped with the client's decision makers: MVP, P1 and P2 are live, P3 to P5 in progress.",
+        'Treat the VB6 code as the source of truth, and record every conflict as a decision instead of guessing.',
+        'Built the safety net: 6,000+ backend tests plus API and browser suites in CI. Writing them found eight real bugs.'
+      ],
+      tags: ['React 19', 'Vite', 'Node.js', 'Express 5', 'Prisma', 'PostgreSQL', 'Redis', 'VB.NET sync', 'AWS']
     },
     {
       name: 'tasklogger.io',
       url: 'https://tasklogger.io',
+      page: 'tasklogger.html',
       client: 'Bimpos · internal software operations platform',
       status: ['live', 'Live'],
-      text: 'The platform Bimpos runs its software operations on, rebuilt from a desktop app into a multi-tenant web app. Teams track tasks and activity logs, manage clients and scenarios, run workflows and transfer work, with branch-to-branch and user-to-branch access control deciding who sees what.',
-      tags: ['React', 'Node.js', 'Express', 'Workflows', 'Logs', 'Access control', 'Multi-tenant']
+      roles: ['Lead Developer', 'Architecture'],
+      text: "The platform Bimpos runs its software operations on, rebuilt from an internal desktop system into a multi-tenant web app: tasks, logs, scenarios, workflows, releases and notifications, with access control across branches.",
+      did: [
+        'Largest contributor on both the frontend and the backend, and owner of the architecture.',
+        'Designed the access model: branch hierarchies and groups, access policies, branch switching and transfer history.',
+        'Backed it with 870+ backend tests, browser flows and CI that includes CodeQL and secret scanning.'
+      ],
+      tags: ['React 18', 'Vite', 'MUI', 'Node.js', 'Express', 'MySQL', 'TypeORM', 'Socket.IO', 'Redis', 'Docker']
     },
     {
       name: 'ifpc360.com',
       url: 'https://ifpc360.com',
+      page: 'ifpc360.html',
       client: 'IFPC · food business consultancy',
       status: ['live', 'Live'],
-      text: 'Audit platform where auditors generate reports with KPIs, pillars, tasks and calendars. I own support, maintenance, optimization and new features.',
-      tags: ['React', 'Node.js', 'Express', 'Reporting', 'AWS']
+      roles: ['Engineering Owner', 'Maintainer'],
+      text: 'An audit platform where auditors answer KPIs with photos and audio, and the system turns them into assessment, consolidated and non-conformity reports, in English and Arabic.',
+      did: [
+        'Own support, maintenance, optimization and new features on a platform that changes every week.',
+        'Made the PDF report pipeline faster and observable: no duplicate image work, per-request caching, per-stage timings.',
+        'Shipped consolidated reports with pillar selection, NCR creation from audits, two-factor login support, and an end-to-end test harness.'
+      ],
+      tags: ['React 18', 'Material UI', 'Node.js', 'Express 5', 'Prisma', 'MySQL', 'AWS S3', 'Puppeteer']
     }
   ];
 
@@ -34,20 +55,26 @@
     ['Data', ['MySQL', 'PostgreSQL', 'Prisma', 'TypeORM', 'Redis', 'Multi-tenant architecture']],
     ['Cloud & DevOps', ['AWS EC2', 'RDS', 'S3', 'CloudFront', 'Security groups', 'GitHub Actions', 'PM2', 'Docker']],
     ['AI & tools', ['Claude', 'Codex', 'Agent orchestration', 'Postman', 'Git', 'WordPress']],
-    ['Leadership', ['Team lead', 'Delivery lead', 'Client communication', 'Agile/Scrum', 'Onboarding', 'Mentoring']]
+    ['Leadership', ['Team lead', 'Delivery lead', 'Client communication', 'Stakeholder management', 'Agile/Scrum', 'Onboarding', 'Mentoring']]
   ];
 
-  const cards = document.getElementById('cards');
-  cards.innerHTML = projects.map(p => `
-    <article class="card reveal">
-      <div class="card-top">
+  document.getElementById('cases').innerHTML = projects.map((p, i) => `
+    <article class="case reveal">
+      <div>
+        <div class="case-top"><span class="num">0${i + 1}</span><span class="status ${esc(p.status[0])}">${esc(p.status[1])}</span></div>
         <h3>${esc(p.name)}</h3>
-        <span class="status ${esc(p.status[0])}">${esc(p.status[1])}</span>
+        <p class="client">${esc(p.client)}</p>
+        <p class="case-text">${esc(p.text)}</p>
+        <p class="role-line"><span>My role</span>${p.roles.map(r => esc(r)).join(' · ')}</p>
       </div>
-      <p class="client">${esc(p.client)}</p>
-      <p>${esc(p.text)}</p>
-      <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
-      <a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">Visit ${esc(p.name)} →</a>
+      <div>
+        <ul class="ticks">${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+        <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+        <div class="links-row">
+          ${p.page ? `<a class="visit main" href="${esc(p.page)}">Read the case study →</a>` : ''}
+          <a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">Visit ${esc(p.name)} ↗</a>
+        </div>
+      </div>
     </article>`).join('');
 
   document.getElementById('skillRows').innerHTML = skills.map(([group, items]) => `
@@ -86,7 +113,7 @@
   document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
 
   // reveal on scroll
-  document.querySelectorAll('.two, .cv, #contact .wrap, .hero-text, .portrait').forEach(el => el.classList.add('reveal'));
+  document.querySelectorAll('.hero-text, .portrait, .tile, .how > *, .skills, .cv, #contact .wrap').forEach(el => el.classList.add('reveal'));
   const reveal = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add('in'); reveal.unobserve(en.target); }
