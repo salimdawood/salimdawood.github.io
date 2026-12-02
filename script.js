@@ -29,10 +29,10 @@
   ];
 
   const skills = [
-    ['Frontend', ['React.js', 'HTML', 'CSS', 'Tailwind CSS', 'shadcn/ui']],
+    ['Frontend', ['React.js', 'TypeScript', 'HTML', 'CSS', 'Tailwind CSS', 'shadcn/ui']],
     ['Backend', ['Node.js', 'Express', 'REST APIs', 'Socket.io', 'JWT auth', 'RBAC', 'Middlewares', 'Cron jobs']],
     ['Data', ['MySQL', 'PostgreSQL', 'Prisma', 'TypeORM', 'Redis', 'Multi-tenant architecture']],
-    ['Cloud & DevOps', ['AWS EC2', 'RDS', 'S3', 'CloudFront', 'Security groups', 'GitHub Actions', 'PM2']],
+    ['Cloud & DevOps', ['AWS EC2', 'RDS', 'S3', 'CloudFront', 'Security groups', 'GitHub Actions', 'PM2', 'Docker']],
     ['AI & tools', ['Claude', 'Codex', 'Agent orchestration', 'Postman', 'Git', 'WordPress']],
     ['Leadership', ['Team lead', 'Delivery lead', 'Client communication', 'Agile/Scrum', 'Onboarding', 'Mentoring']]
   ];
