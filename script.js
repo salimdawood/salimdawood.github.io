@@ -52,28 +52,36 @@
   const skills = [
     ['Frontend', ['React.js', 'TypeScript', 'HTML', 'CSS', 'Tailwind CSS', 'shadcn/ui']],
     ['Backend', ['Node.js', 'Express', 'REST APIs', 'Socket.io', 'JWT auth', 'RBAC', 'Middlewares', 'Cron jobs']],
-    ['Data', ['MySQL', 'PostgreSQL', 'Prisma', 'TypeORM', 'Redis', 'Multi-tenant architecture']],
+    ['Data', ['MySQL', 'PostgreSQL', 'Prisma', 'TypeORM', 'Redis']],
+    ['System Design', ['Multi-tenant architecture', 'API design', 'Scalability', 'Caching strategy', 'Real-time systems', 'Background jobs', 'Performance & observability']],
+    ['AI-Driven Development', ['AI agent orchestration', 'Multi-agent workflows', 'Claude Code', 'Codex', 'Neon', 'Prompt engineering', 'MCP', 'AI-assisted code review']],
     ['Cloud & DevOps', ['AWS EC2', 'RDS', 'S3', 'CloudFront', 'Security groups', 'GitHub Actions', 'PM2', 'Docker']],
-    ['AI & tools', ['Claude', 'Codex', 'Agent orchestration', 'Postman', 'Git', 'WordPress']],
+    ['Tools', ['Postman', 'Git', 'WordPress']],
     ['Leadership', ['Team lead', 'Delivery lead', 'Client communication', 'Stakeholder management', 'Agile/Scrum', 'Onboarding', 'Mentoring']]
   ];
 
+  const lock = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   document.getElementById('cases').innerHTML = projects.map((p, i) => `
     <article class="case reveal">
-      <div>
-        <div class="case-top"><span class="num">0${i + 1}</span><span class="status ${esc(p.status[0])}">${esc(p.status[1])}</span></div>
-        <h3>${esc(p.name)}</h3>
-        <p class="client">${esc(p.client)}</p>
-        <p class="case-text">${esc(p.text)}</p>
-        <p class="role-line"><span>My role</span>${p.roles.map(r => esc(r)).join(' · ')}</p>
+      <div class="case-bar">
+        <div class="case-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <a class="case-url" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(p.name)} (opens in a new tab)">${lock}<span>https://<b>${esc(p.name)}</b></span></a>
+        <span class="status ${esc(p.status[0])}">${esc(p.status[1])}</span>
       </div>
-      <div>
-        <ul class="ticks">${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
-        <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
-        <div class="links-row">
-          ${p.page ? `<a class="visit main" href="${esc(p.page)}">Read the case study →</a>` : ''}
-          <a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">Visit ${esc(p.name)} ↗</a>
+      <div class="case-body">
+        <div>
+          <span class="num">0${i + 1}</span>
+          <h3>${esc(p.name)}</h3>
+          <p class="client">${esc(p.client)}</p>
+          <p class="case-text">${esc(p.text)}</p>
+          <p class="role-label">My role</p>
+          <div class="case-roles">${p.roles.map(r => `<span>${esc(r)}</span>`).join('')}</div>
         </div>
+        <ul class="ticks">${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+      </div>
+      <div class="case-foot">
+        <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+        ${p.page ? `<a class="case-cta" href="${esc(p.page)}">Read the case study →</a>` : ''}
       </div>
     </article>`).join('');
 
