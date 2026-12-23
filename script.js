@@ -3,6 +3,21 @@
 
   const projects = [
     {
+      name: 'OpenCorner',
+      url: '',
+      client: 'Independent product | discovery for homemade and small businesses',
+      status: ['dev', 'Closed testing'],
+      testerInvite: true,
+      roles: ['Product Engineer', 'Full Stack Developer'],
+      text: 'An Android-first Flutter app that helps people discover homemade products and small businesses. I am building the mobile experience and Go API, with Firebase, Cloudflare and Google Cloud supporting the product.',
+      did: [
+        'Built the mobile application with Flutter and Dart, backed by a Go API.',
+        'Developing the product through its closed testing phase.',
+        'Working across mobile, backend and cloud services to bring the product to launch.'
+      ],
+      tags: ['Flutter', 'Dart', 'Go', 'Firebase', 'Cloudflare', 'Google Cloud']
+    },
+    {
       name: 'cloud.bimpos.com',
       url: 'https://cloud.bimpos.com',
       page: 'bimpos-cloud.html',
@@ -50,12 +65,12 @@
   ];
 
   const skills = [
-    ['Frontend', ['React.js', 'TypeScript', 'HTML', 'CSS', 'Tailwind CSS', 'shadcn/ui']],
-    ['Backend', ['Node.js', 'Express', 'REST APIs', 'Socket.io', 'JWT auth', 'RBAC', 'Middlewares', 'Cron jobs']],
+    ['Frontend', ['React.js', 'TypeScript', 'Dart', 'Flutter', 'HTML', 'CSS', 'Tailwind CSS', 'shadcn/ui']],
+    ['Backend', ['Node.js', 'Express', 'Go', 'REST APIs', 'Socket.io', 'JWT auth', 'RBAC', 'Middlewares', 'Cron jobs']],
     ['Data', ['MySQL', 'PostgreSQL', 'Prisma', 'TypeORM', 'Redis']],
     ['System Design', ['Multi-tenant architecture', 'API design', 'Scalability', 'Caching strategy', 'Real-time systems', 'Background jobs', 'Performance & observability']],
     ['AI-Driven Development', ['AI agent orchestration', 'Multi-agent workflows', 'Claude Code', 'Codex', 'Neon', 'Prompt engineering', 'MCP', 'AI-assisted code review']],
-    ['Cloud & DevOps', ['AWS EC2', 'RDS', 'S3', 'CloudFront', 'Security groups', 'GitHub Actions', 'PM2', 'Docker']],
+    ['Cloud & DevOps', ['AWS EC2', 'RDS', 'S3', 'CloudFront', 'Firebase', 'Cloudflare', 'Google Cloud', 'Security groups', 'GitHub Actions', 'PM2', 'Docker']],
     ['Tools', ['Postman', 'Git', 'WordPress']],
     ['Leadership', ['Team lead', 'Delivery lead', 'Client communication', 'Stakeholder management', 'Agile/Scrum', 'Onboarding', 'Mentoring']]
   ];
@@ -65,7 +80,7 @@
     <article class="case reveal">
       <div class="case-bar">
         <div class="case-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-        <a class="case-url" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(p.name)} (opens in a new tab)">${lock}<span>https://<b>${esc(p.name)}</b></span></a>
+        ${p.url ? `<a class="case-url" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(p.name)} (opens in a new tab)">${lock}<span>https://<b>${esc(p.name)}</b></span></a>` : `<span class="case-url">${esc(p.name)}</span>`}
         <span class="status ${esc(p.status[0])}">${esc(p.status[1])}</span>
       </div>
       <div class="case-body">
@@ -74,6 +89,7 @@
           <h3>${esc(p.name)}</h3>
           <p class="client">${esc(p.client)}</p>
           <p class="case-text">${esc(p.text)}</p>
+          ${p.testerInvite ? `<aside class="tester-invite"><strong>Want to try OpenCorner?</strong><p>Join the closed test to explore new features as they arrive. Email us your Gmail address and we will share access details.</p><a class="btn primary" href="mailto:salimdawoodcareer@gmail.com?subject=OpenCorner%20closed%20testing&body=Hi%2C%20I%27d%20like%20to%20join%20the%20OpenCorner%20closed%20test.%20My%20Gmail%20address%20is%3A%20">Share your Gmail to join</a></aside>` : ``}
           <p class="role-label">My role</p>
           <div class="case-roles">${p.roles.map(r => `<span>${esc(r)}</span>`).join('')}</div>
         </div>
